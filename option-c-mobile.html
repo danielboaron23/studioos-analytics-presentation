@@ -2,14 +2,19 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#09090b" />
   <title>Option C · Command Mobile 390px — Studio OS /analytics</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#080a0e;--card:#10141c;--border:#1f2533;--ink:#fff;--muted:#7b8498;--lime:#a3e635;--cyan:#38bdf8;--amber:#f59e0b;--coral:#f43f5e;}
     *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{width:100%;min-height:100%;background:var(--bg);}
     body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
-    .app{max-width:430px;margin:0 auto;min-height:100vh;padding:34px 14px 28px;display:flex;flex-direction:column;gap:12px;}
+    .app{width:100%;max-width:none;margin:0;min-height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 14px 28px;display:flex;flex-direction:column;gap:12px;}
     .num{font-variant-numeric:tabular-nums;}
     .top{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:8px 12px;}
     .br{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;}
@@ -31,6 +36,15 @@
     .mc .mv{font-size:24px;font-weight:800;margin:4px 0;}
     .mc .sm{font-size:10.5px;color:var(--muted);}
       /* sw-pad */ html:not(.framed) .app{padding-bottom:96px;}
+  
+    html.framed .app{padding-top:34px;}
+    @media (min-width:641px){ html.framed .app{padding-top:calc(14px + env(safe-area-inset-top));} }
+    html:not(.framed) .app{width:100%;max-width:none;margin:0;min-height:100dvh;}
+  
+    @media (min-width: 641px) {
+      html body{background:#050608;display:flex;justify-content:center;}
+      html .app{width:390px;max-width:390px;margin:0 auto;min-height:100dvh;box-shadow:0 0 0 1px rgba(255,255,255,.06);}
+    }
   </style>
 </head>
 <body>

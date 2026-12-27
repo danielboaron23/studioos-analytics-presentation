@@ -2,16 +2,21 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f8f8fa" />
   <title>Option B · Bento Mobile 390px — Studio OS /analytics</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#f8f8fa;--card:#fff;--ink:#18181b;--muted:#71717a;--border:#e4e4e7;--c1:#e76e50;--c2:#7bc5b8;--gbg:#dcfce7;--gtx:#15803d;--rbg:#fee2e2;--rtx:#b91c1c;--abg:#fef3c7;--atx:#b45309;}
     *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{width:100%;min-height:100%;background:var(--bg);}
     body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
-    .app{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:28px;}
+    .app{width:100%;max-width:none;margin:0;min-height:100dvh;padding-bottom:28px;}
     .num{font-variant-numeric:tabular-nums;}
-    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:32px 16px 12px;display:flex;align-items:center;justify-content:space-between;}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;}
     .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;}
     .sq{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;}
     .tag{font-size:11px;font-weight:600;color:#1d4ed8;background:#dbeafe;padding:4px 9px;border-radius:999px;}
@@ -29,6 +34,17 @@
     .row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;}
     .row:last-child{border-bottom:0;}
       /* sw-pad */ html:not(.framed) .app{padding-bottom:96px;}
+  
+    /* Keep the decorative iPhone notch clearance only inside comparison frames */
+    html.framed header{padding-top:32px;}
+    @media (min-width:641px){ html.framed header{padding-top:calc(12px + env(safe-area-inset-top));} }
+    html:not(.framed) .app{width:100%;max-width:none;margin:0;min-height:100dvh;}
+  
+    /* Wide desktop: keep a phone-width mobile canvas so it still reads as the mobile screen */
+    @media (min-width: 641px) {
+      html body{background:#ececef;display:flex;justify-content:center;}
+      html .app{width:390px;max-width:390px;margin:0 auto;min-height:100dvh;box-shadow:0 0 0 1px rgba(24,24,27,.06), 0 24px 60px rgba(24,24,27,.10);}
+    }
   </style>
 </head>
 <body>
