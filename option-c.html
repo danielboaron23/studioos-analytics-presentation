@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option C · Studio Command — Studio OS /analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#080a0e; --card:#0e1117; --card2:#131720; --border:#1f2430;
+      --ink:#ffffff; --body:#d4d8e2; --muted:#7b8498;
+      --lime:#a3e635; --cyan:#38bdf8; --amber:#f59e0b; --coral:#f43f5e;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;
+      background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:48px 48px;padding:20px 28px 64px;}
+    .num{font-variant-numeric:tabular-nums;}
+    .wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:22px;}
+
+    /* Floating top pill bar */
+    .top{background:rgba(14,17,23,.88);border:1px solid var(--border);border-radius:999px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px);}
+    .brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;color:#fff;padding-left:6px;}
+    .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);}
+    .brand span{color:var(--muted);font-weight:500;}
+    .seg{display:flex;gap:4px;background:#0a0d12;border:1px solid var(--border);border-radius:999px;padding:3px;}
+    .seg button{border:none;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:all .15s;}
+    .seg button.on{background:var(--lime);color:#090b0f;}
+    .pulse{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--lime);background:rgba(163,230,53,.09);border:1px solid rgba(163,230,53,.24);padding:6px 12px;border-radius:999px;}
+    .pulse i{width:7px;height:7px;border-radius:50%;background:var(--lime);}
+
+    /* Hero row */
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;}
+    .ey{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+    .big{font-size:clamp(46px,5.6vw,72px);font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1;margin:8px 0 12px;}
+    .h-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+    .lpill{background:var(--lime);color:#090b0f;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;}
+    .h-sub{font-size:13px;color:var(--muted);}
+
+    .att{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 26px;}
+    .att-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;}
+    .att-item{border-right:1px solid var(--border);padding-right:12px;}
+    .att-item:last-child{border-right:0;}
+    .att-v{font-size:30px;font-weight:800;letter-spacing:-.03em;}
+    .att-k{font-size:12px;color:var(--muted);margin-top:4px;}
+
+    /* Chart card */
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 26px;}
+    .c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;}
+    .c-top h2{font-size:16px;font-weight:700;color:#fff;}
+    .c-top p{font-size:12.5px;color:var(--muted);margin-top:3px;}
+    .call{background:#0a0d12;border:1px solid rgba(163,230,53,.35);border-radius:12px;padding:10px 14px;font-size:12px;min-width:210px;}
+    .call b{color:var(--lime);font-size:13px;display:block;margin:2px 0;}
+    .chart-wrap{height:220px;width:100%;}
+    .chart-wrap svg{width:100%;height:100%;}
+
+    /* Client Matrix */
+    .m-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .m-head h2{font-size:16px;font-weight:700;color:#fff;}
+    .tools{display:flex;gap:8px;}
+    .tools input,.tools select{background:var(--card);border:1px solid var(--border);color:#fff;font:inherit;font-size:12.5px;padding:7px 12px;border-radius:9px;outline:none;}
+    .matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+    .mc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s;}
+    .mc:hover{border-color:#334155;}
+    .mc .cn{font-size:13px;font-weight:600;color:var(--body);}
+    .mc .mv{font-size:34px;font-weight:800;letter-spacing:-.03em;}
+    .mc .row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);}
+    .mc .bar{height:4px;background:#1c212c;border-radius:999px;overflow:hidden;}
+    .mc .fill{height:100%;border-radius:999px;}
+    .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;width:fit-content;}
+    .badge.Healthy{background:rgba(163,230,53,.14);color:var(--lime);}
+    .badge.AtRisk{background:rgba(245,158,11,.15);color:var(--amber);}
+    .badge.Critical{background:rgba(244,63,94,.15);color:var(--coral);}
+
+    .f-pill{position:fixed;right:20px;bottom:14px;background:var(--lime);color:#090b0f;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none;}
+    @media(max-width:960px){ .hero,.matrix{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><span class="dot"></span> Studio OS <span>· Analytics</span></div>
+      <div class="seg">
+        <button data-r="30D">30D</button>
+        <button data-r="90D" class="on">90D</button>
+        <button data-r="YTD">YTD</button>
+      </div>
+      <div class="pulse"><i></i> Live Margin Pulse</div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="ey">Monthly Revenue</div>
+        <div class="big num" id="big">$84,200</div>
+        <div class="h-meta">
+          <span class="lpill" id="lpill">+12.3% above $75k target</span>
+          <span class="h-sub" id="hsub">Studio profitability · 90D</span>
+        </div>
+      </div>
+      <div class="att">
+        <div class="ey">Target Attainment &amp; Utilization</div>
+        <div class="att-grid">
+          <div class="att-item"><div class="att-v num" id="uVal" style="color:var(--lime)">78.4%</div><div class="att-k">Billable</div></div>
+          <div class="att-item"><div class="att-v num" id="mVal" style="color:var(--cyan)">34.2%</div><div class="att-k">Avg Margin</div></div>
+          <div class="att-item"><div class="att-v num" id="oVal" style="color:var(--amber)">$18.4k</div><div class="att-k">Overdue</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="c-top">
+        <div>
+          <h2>Revenue vs. Target momentum</h2>
+          <p>Billed revenue against the $75k horizon · Hover any bar to inspect</p>
+        </div>
+        <div class="call" id="call">
+          <span style="color:var(--muted)">November · 90D</span>
+          <b class="num">+$9,200 · +12.3%</b>
+          <span class="num" style="color:var(--body)">Revenue $84,200 vs $75,000</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="cw"></div>
+    </div>
+
+    <div class="m-head">
+      <h2>Client Margin Matrix</h2>
+      <div class="tools">
+        <input id="q" placeholder="Search clients…" />
+        <select id="hs">
+          <option value="All">Health: All</option>
+          <option value="Healthy">Healthy</option>
+          <option value="AtRisk">At Risk</option>
+          <option value="Critical">Critical</option>
+        </select>
+      </div>
+    </div>
+    <div class="matrix" id="mx"></div>
+  </div>
+  <a class="f-pill" href="https://www.figma.com/design/xayLCqxUDw9WiffA2LpSn2?node-id=12-35" target="_blank" rel="noopener">Option C · Studio Command · Open Figma &#8599;</a>
+
+  <script>
+    var D = {
+      '30D':{big:'$79,400',pill:'+5.9% above $75k target',u:'81.2%',m:'36.8%',o:'$11.2k',bars:[{m:'W1',v:68000},{m:'W2',v:74200},{m:'W3',v:81500},{m:'W4',v:79400}]},
+      '90D':{big:'$84,200',pill:'+12.3% above $75k target',u:'78.4%',m:'34.2%',o:'$18.4k',bars:[{m:'Jul',v:62400},{m:'Aug',v:71200},{m:'Sep',v:79400},{m:'Oct',v:68100},{m:'Nov',v:84200},{m:'Dec',v:88900}]},
+      'YTD':{big:'$78,900',pill:'+5.2% above $75k target',u:'76.8%',m:'35.6%',o:'$24.9k',bars:[{m:'Q1',v:66500},{m:'Q2',v:74800},{m:'Q3',v:81200},{m:'Q4',v:86400}]}
+    };
+    var CLIENTS = [
+      {n:'Monday.com',rev:'$32,400',prof:'$14,200',m:43.8,h:'Healthy',c:'var(--lime)'},
+      {n:'Fiverr Brand Studio',rev:'$24,800',prof:'$8,900',m:35.9,h:'Healthy',c:'var(--lime)'},
+      {n:'Wix Design Systems',rev:'$16,500',prof:'$3,800',m:23.0,h:'AtRisk',c:'var(--amber)'},
+      {n:'Slack Workspace Ops',rev:'$10,500',prof:'$900',m:8.6,h:'Critical',c:'var(--coral)'}
+    ];
+    var r='90D', q='', hs='All';
+    var fmt=function(n){return '$'+n.toLocaleString('en-US');};
+
+    function draw(){
+      var d=D[r];
+      document.getElementById('big').textContent=d.big;
+      document.getElementById('lpill').textContent=d.pill;
+      document.getElementById('hsub').textContent='Studio profitability · '+r;
+      document.getElementById('uVal').textContent=d.u;
+      document.getElementById('mVal').textContent=d.m;
+      document.getElementById('oVal').textContent=d.o;
+
+      var W=960, H=210, pL=46, pB=24, pT=12, uH=H-pB-pT;
+      var yOf=function(v){return pT+uH*(1-v/100000);};
+      var grid=[0,25000,50000,75000,100000].map(function(v){
+        var y=yOf(v);
+        return '<line x1="'+pL+'" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="rgba(255,255,255,.06)"/>'+
+               '<text x="'+(pL-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#7b8498">$'+(v/1000)+'k</text>';
+      }).join('');
+      var slot=(W-pL-20)/d.bars.length, bw=Math.min(36, slot*0.28);
+      var pts=[];
+      var bars=d.bars.map(function(b,i){
+        var cx=pL+10+i*slot+slot/2, y=yOf(b.v), h=H-pB-y;
+        pts.push(cx+','+y);
+        return '<rect class="cb" data-i="'+i+'" x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="6" fill="url(#lg)" style="cursor:pointer"/>'+
+               '<text x="'+cx+'" y="'+(H-5)+'" text-anchor="middle" font-size="11" fill="#7b8498">'+b.m+'</text>';
+      }).join('');
+      var area='M '+pts[0]+' L '+pts.slice(1).join(' L ')+' L '+pts[pts.length-1].split(',')[0]+','+(H-pB)+' L '+pts[0].split(',')[0]+','+(H-pB)+' Z';
+      document.getElementById('cw').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs>'+
+        '<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bef264"/><stop offset="100%" stop-color="#4d7c0f" stop-opacity=".4"/></linearGradient>'+
+        '<linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a3e635" stop-opacity=".22"/><stop offset="100%" stop-color="#a3e635" stop-opacity="0"/></linearGradient></defs>'+
+        grid+'<path d="'+area+'" fill="url(#ag)"/>'+
+        '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#a3e635" stroke-width="2"/>'+
+        '<line x1="'+pL+'" y1="'+yOf(75000)+'" x2="'+W+'" y2="'+yOf(75000)+'" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5 5"/>'+bars+'</svg>';
+      document.querySelectorAll('.cb').forEach(function(el){
+        el.onmouseenter=function(){
+          var b=d.bars[+el.dataset.i], diff=b.v-75000, pct=((diff/75000)*100).toFixed(1), s=diff>=0?'+':'';
+          document.getElementById('call').innerHTML='<span style="color:var(--muted)">'+b.m+' · '+r+'</span><b class="num" style="color:'+(diff>=0?'var(--lime)':'var(--coral)')+'">'+s+fmt(diff)+' · '+s+pct+'%</b><span class="num" style="color:var(--body)">Revenue '+fmt(b.v)+' vs $75,000</span>';
+        };
+      });
+
+      var rows=CLIENTS.filter(function(c){return (hs==='All'||c.h===hs)&&c.n.toLowerCase().indexOf(q.toLowerCase())>-1;});
+      var lbl={Healthy:'Healthy',AtRisk:'At Risk',Critical:'Critical'};
+      document.getElementById('mx').innerHTML=rows.map(function(c){
+        return '<div class="mc"><div class="cn">'+c.n+'</div><div class="mv num" style="color:'+c.c+'">'+c.m.toFixed(1)+'%</div>'+
+          '<div class="row"><span>Revenue '+c.rev+'</span><span>Profit '+c.prof+'</span></div>'+
+          '<div class="bar"><div class="fill" style="width:'+Math.min(100,c.m*1.9)+'%;background:'+c.c+'"></div></div>'+
+          '<span class="badge '+c.h+'">'+lbl[c.h]+'</span></div>';
+      }).join('');
+    }
+    document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){r=b.dataset.r;document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b);});draw();};});
+    document.getElementById('q').oninput=function(e){q=e.target.value;draw();};
+    document.getElementById('hs').onchange=function(e){hs=e.target.value;draw();};
+    draw();
+  </script>
+</body>
+</html>

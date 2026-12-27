@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Option A · Mobile 390px — Studio OS /analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8f8fa; --card:#fff; --ink:#18181b; --muted:#71717a; --border:#e4e4e7;
+      --chart1:#e76e50; --chart2:#2a9d8f;
+      --gbg:#dcfce7; --gtx:#15803d; --rbg:#fee2e2; --rtx:#b91c1c; --abg:#fef3c7; --atx:#b45309;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+    .app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:28px;}
+    .num{font-variant-numeric:tabular-nums;}
+
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:32px 16px 12px;display:flex;align-items:center;justify-content:space-between;}
+    .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;}
+    .sq{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;}
+    .tag{font-size:11px;font-weight:600;color:var(--muted);background:#f4f4f5;padding:4px 9px;border-radius:999px;}
+
+    .pad{padding:14px 14px 0;display:flex;flex-direction:column;gap:12px;}
+    h1{font-size:20px;font-weight:700;letter-spacing:-.02em;}
+    .sub{font-size:12px;color:var(--muted);margin-top:2px;}
+
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#ececef;border-radius:10px;padding:3px;gap:3px;}
+    .seg button{border:none;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:7px;border-radius:7px;cursor:pointer;}
+    .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+
+    .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px;}
+    .kpi .k{font-size:11px;color:var(--muted);font-weight:500;}
+    .kpi .v{font-size:20px;font-weight:700;margin:5px 0 6px;letter-spacing:-.02em;}
+    .pill{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;}
+    .pill.g{background:var(--gbg);color:var(--gtx);} .pill.r{background:var(--rbg);color:var(--rtx);} .pill.a{background:var(--abg);color:var(--atx);}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;}
+    .card h2{font-size:14px;font-weight:700;}
+    .card .cs{font-size:11.5px;color:var(--muted);margin-top:2px;}
+    .ch-info{font-size:11.5px;font-weight:600;color:var(--ink);background:#f4f4f5;padding:6px 10px;border-radius:8px;margin-top:10px;display:flex;justify-content:space-between;}
+
+    .fpills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0;}
+    .fpills button{border:1px solid var(--border);background:#fff;color:var(--muted);font:inherit;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;}
+    .fpills button.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+    .crow{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+    .crow:last-child{margin-bottom:0;}
+    .crow b{display:block;font-size:13px;}
+    .crow span{font-size:11.5px;color:var(--muted);}
+    .crow .rt{text-align:right;}
+    .crow .m{font-size:14px;font-weight:700;display:block;margin-bottom:3px;}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="sq">S</span> Studio OS · Analytics</div>
+      <span class="tag">Option A</span>
+    </header>
+    <div class="pad">
+      <div>
+        <h1>Analytics</h1>
+        <p class="sub">Profitability, revenue vs. target &amp; utilization</p>
+      </div>
+      <div class="seg">
+        <button data-r="30D">30D</button>
+        <button data-r="90D" class="on">90D</button>
+        <button data-r="YTD">YTD</button>
+      </div>
+      <div class="kgrid" id="kg"></div>
+      <div class="card">
+        <h2>Revenue vs. Target</h2>
+        <p class="cs">Tap a bar to inspect variance vs. $75k</p>
+        <div id="svgw" style="margin-top:10px;height:140px;"></div>
+        <div class="ch-info num" id="cinfo"><span>Nov · 90D</span><span>$84,200 (+12.3%)</span></div>
+      </div>
+      <div class="card">
+        <h2>Client Profitability</h2>
+        <div class="fpills">
+          <button class="on" data-h="All">All</button>
+          <button data-h="Healthy">Healthy</button>
+          <button data-h="AtRisk">At Risk</button>
+          <button data-h="Critical">Critical</button>
+        </div>
+        <div id="clist"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var D={
+      '30D':{k:[{t:'Monthly Revenue',v:'$79.4k',p:'+5.9%',c:'g'},{t:'Utilization',v:'81.2%',p:'+6.2%',c:'g'},{t:'Avg Margin',v:'36.8%',p:'+2.6%',c:'g'},{t:'Overdue',v:'$11.2k',p:'2 overdue',c:'a'}],b:[{m:'W1',v:68000},{m:'W2',v:74200},{m:'W3',v:81500},{m:'W4',v:79400}]},
+      '90D':{k:[{t:'Monthly Revenue',v:'$84.2k',p:'+12.3%',c:'g'},{t:'Utilization',v:'78.4%',p:'+3.4%',c:'g'},{t:'Avg Margin',v:'34.2%',p:'-1.8%',c:'r'},{t:'Overdue',v:'$18.4k',p:'3 overdue',c:'a'}],b:[{m:'Jul',v:62400},{m:'Aug',v:71200},{m:'Sep',v:79400},{m:'Oct',v:68100},{m:'Nov',v:84200},{m:'Dec',v:88900}]},
+      'YTD':{k:[{t:'Monthly Revenue',v:'$78.9k',p:'+5.2%',c:'g'},{t:'Utilization',v:'76.8%',p:'+1.8%',c:'g'},{t:'Avg Margin',v:'35.6%',p:'+1.4%',c:'g'},{t:'Overdue',v:'$24.9k',p:'4 overdue',c:'a'}],b:[{m:'Q1',v:66500},{m:'Q2',v:74800},{m:'Q3',v:81200},{m:'Q4',v:86400}]}
+    };
+    var C=[{n:'Monday.com',r:'$32.4k',p:'$14.2k',m:'43.8%',h:'Healthy',c:'g',l:'Healthy'},{n:'Fiverr Brand Studio',r:'$24.8k',p:'$8.9k',m:'35.9%',h:'Healthy',c:'g',l:'Healthy'},{n:'Wix Design Systems',r:'$16.5k',p:'$3.8k',m:'23.0%',h:'AtRisk',c:'a',l:'At Risk'},{n:'Slack Workspace Ops',r:'$10.5k',p:'$900',m:'8.6%',h:'Critical',c:'r',l:'Critical'}];
+    var r='90D', h='All';
+    function draw(){
+      var d=D[r];
+      document.getElementById('kg').innerHTML=d.k.map(function(x){return '<div class="kpi"><div class="k">'+x.t+'</div><div class="v num">'+x.v+'</div><span class="pill '+x.c+'">'+x.p+'</span></div>';}).join('');
+      var W=330,H=135,slot=W/d.b.length,bw=Math.min(28,slot*.55);
+      var ty=115*(1-75000/100000)+6;
+      document.getElementById('svgw').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:100%">'+
+        '<line x1="0" y1="'+ty+'" x2="'+W+'" y2="'+ty+'" stroke="var(--chart2)" stroke-width="1.5" stroke-dasharray="4 4"/>'+
+        d.b.map(function(x,i){
+          var cx=i*slot+slot/2, y=115*(1-x.v/100000)+6, bh=121-y;
+          return '<g class="mb" data-i="'+i+'" style="cursor:pointer"><rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="5" fill="var(--chart1)"/><text x="'+cx+'" y="133" text-anchor="middle" font-size="10.5" fill="var(--muted)">'+x.m+'</text></g>';
+        }).join('')+'</svg>';
+      document.querySelectorAll('.mb').forEach(function(g){
+        g.onclick=function(){var x=d.b[+g.dataset.i],pct=(((x.v-75000)/75000)*100).toFixed(1);document.getElementById('cinfo').innerHTML='<span>'+x.m+' · '+r+'</span><span>$'+(x.v/1000).toFixed(1)+'k ('+(x.v>=75000?'+':'')+pct+'%)</span>';};
+      });
+      document.getElementById('clist').innerHTML=C.filter(function(x){return h==='All'||x.h===h;}).map(function(x){
+        return '<div class="crow"><div><b>'+x.n+'</b><span class="num">Rev '+x.r+' · Profit '+x.p+'</span></div><div class="rt"><span class="m num">'+x.m+'</span><span class="pill '+x.c+'">'+x.l+'</span></div></div>';
+      }).join('');
+    }
+    document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){r=b.dataset.r;document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b);});draw();};});
+    document.querySelectorAll('.fpills button').forEach(function(b){b.onclick=function(){h=b.dataset.h;document.querySelectorAll('.fpills button').forEach(function(x){x.classList.toggle('on',x===b);});draw();};});
+    draw();
+  </script>
+</body>
+</html>

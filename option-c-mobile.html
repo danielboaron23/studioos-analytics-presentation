@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Option C · Command Mobile 390px — Studio OS /analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080a0e;--card:#10141c;--border:#1f2533;--ink:#fff;--muted:#7b8498;--lime:#a3e635;--cyan:#38bdf8;--amber:#f59e0b;--coral:#f43f5e;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+    .app{max-width:430px;margin:0 auto;min-height:100vh;padding:34px 14px 28px;display:flex;flex-direction:column;gap:12px;}
+    .num{font-variant-numeric:tabular-nums;}
+    .top{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:8px 12px;}
+    .br{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);}
+    .tag{font-size:10.5px;font-weight:700;color:var(--lime);background:rgba(163,230,53,.12);padding:3px 9px;border-radius:999px;}
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:3px;}
+    .seg button{border:none;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;padding:7px;border-radius:999px;cursor:pointer;}
+    .seg button.on{background:var(--lime);color:#080a0e;}
+    .hero{padding:6px 2px;}
+    .ey{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+    .big{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.04;margin:4px 0 8px;}
+    .lpill{display:inline-block;background:var(--lime);color:#080a0e;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;}
+    .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;}
+    .strip .v{font-size:19px;font-weight:800;} .strip .k{font-size:10.5px;color:var(--muted);margin-top:2px;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;}
+    .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+    .mc{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px;}
+    .mc .cn{font-size:11.5px;color:#cbd5e1;font-weight:600;}
+    .mc .mv{font-size:24px;font-weight:800;margin:4px 0;}
+    .mc .sm{font-size:10.5px;color:var(--muted);}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top"><div class="br"><span class="dot"></span> Studio OS</div><span class="tag">Option C</span></div>
+    <div class="seg"><button data-r="30D">30D</button><button data-r="90D" class="on">90D</button><button data-r="YTD">YTD</button></div>
+    <div class="hero">
+      <div class="ey">Monthly Revenue</div>
+      <div class="big num" id="big">$84,200</div>
+      <span class="lpill" id="lp">+12.3% above $75k target</span>
+    </div>
+    <div class="strip">
+      <div><div class="v num" id="u" style="color:var(--lime)">78.4%</div><div class="k">Billable</div></div>
+      <div><div class="v num" id="m" style="color:var(--cyan)">34.2%</div><div class="k">Avg Margin</div></div>
+      <div><div class="v num" id="o" style="color:var(--amber)">$18.4k</div><div class="k">Overdue</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Revenue Momentum</div>
+      <div id="ch" style="height:120px;"></div>
+    </div>
+    <div class="mgrid">
+      <div class="mc"><div class="cn">Monday.com</div><div class="mv num" style="color:var(--lime)">43.8%</div><div class="sm num">$32.4k · Healthy</div></div>
+      <div class="mc"><div class="cn">Fiverr Studio</div><div class="mv num" style="color:var(--lime)">35.9%</div><div class="sm num">$24.8k · Healthy</div></div>
+      <div class="mc"><div class="cn">Wix Systems</div><div class="mv num" style="color:var(--amber)">23.0%</div><div class="sm num">$16.5k · At Risk</div></div>
+      <div class="mc"><div class="cn">Slack Ops</div><div class="mv num" style="color:var(--coral)">8.6%</div><div class="sm num">$10.5k · Critical</div></div>
+    </div>
+  </div>
+  <script>
+    var D={'30D':{big:'$79,400',lp:'+5.9% above $75k',u:'81.2%',m:'36.8%',o:'$11.2k',b:[{m:'W1',v:68},{m:'W2',v:74},{m:'W3',v:82},{m:'W4',v:79}]},
+           '90D':{big:'$84,200',lp:'+12.3% above $75k',u:'78.4%',m:'34.2%',o:'$18.4k',b:[{m:'Jul',v:62},{m:'Aug',v:71},{m:'Sep',v:79},{m:'Oct',v:68},{m:'Nov',v:84},{m:'Dec',v:89}]},
+           'YTD':{big:'$78,900',lp:'+5.2% above $75k',u:'76.8%',m:'35.6%',o:'$24.9k',b:[{m:'Q1',v:66},{m:'Q2',v:75},{m:'Q3',v:81},{m:'Q4',v:86}]}};
+    var r='90D';
+    function draw(){
+      var d=D[r];
+      document.getElementById('big').textContent=d.big; document.getElementById('lp').textContent=d.lp;
+      document.getElementById('u').textContent=d.u; document.getElementById('m').textContent=d.m; document.getElementById('o').textContent=d.o;
+      var W=330,slot=W/d.b.length,bw=Math.min(20,slot*.4);
+      document.getElementById('ch').innerHTML='<svg viewBox="0 0 '+W+' 118" style="width:100%;height:100%"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bef264"/><stop offset="100%" stop-color="#365314" stop-opacity=".4"/></linearGradient></defs>'+
+        '<line x1="0" y1="28" x2="'+W+'" y2="28" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="4 4"/>'+
+        d.b.map(function(x,i){var cx=i*slot+slot/2,y=98*(1-x.v/100)+4;
+          return '<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(102-y)+'" rx="4" fill="url(#g)"/><text x="'+cx+'" y="115" text-anchor="middle" font-size="10" fill="#7b8498">'+x.m+'</text>';
+        }).join('')+'</svg>';
+    }
+    document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){r=b.dataset.r;document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b);});draw();};});
+    draw();
+  </script>
+</body>
+</html>

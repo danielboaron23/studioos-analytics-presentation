@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Option B · Bento Mobile 390px — Studio OS /analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f8f8fa;--card:#fff;--ink:#18181b;--muted:#71717a;--border:#e4e4e7;--c1:#e76e50;--c2:#7bc5b8;--gbg:#dcfce7;--gtx:#15803d;--rbg:#fee2e2;--rtx:#b91c1c;--abg:#fef3c7;--atx:#b45309;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+    .app{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:28px;}
+    .num{font-variant-numeric:tabular-nums;}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:32px 16px 12px;display:flex;align-items:center;justify-content:space-between;}
+    .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;}
+    .sq{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;}
+    .tag{font-size:11px;font-weight:600;color:#1d4ed8;background:#dbeafe;padding:4px 9px;border-radius:999px;}
+    .pad{padding:14px 14px 0;display:flex;flex-direction:column;gap:11px;}
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#ececef;border-radius:10px;padding:3px;gap:3px;}
+    .seg button{border:none;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:7px;border-radius:7px;cursor:pointer;}
+    .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;}
+    .big{font-size:26px;font-weight:700;letter-spacing:-.025em;}
+    .pill{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;}
+    .pill.g{background:var(--gbg);color:var(--gtx);} .pill.r{background:var(--rbg);color:var(--rtx);} .pill.a{background:var(--abg);color:var(--atx);}
+    .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .track{height:5px;background:#ececef;border-radius:999px;overflow:hidden;margin:6px 0;}
+    .fill{height:100%;background:var(--ink);border-radius:999px;}
+    .row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;}
+    .row:last-child{border-bottom:0;}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="sq">S</span> Studio OS · Bento</div>
+      <span class="tag">Option B</span>
+    </header>
+    <div class="pad">
+      <div class="seg"><button data-r="30D">30D</button><button data-r="90D" class="on">90D</button><button data-r="YTD">YTD</button></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;font-weight:600;color:var(--muted)">Revenue vs. Target</span>
+          <span class="pill g" id="dp">+12.3%</span>
+        </div>
+        <div class="big num" id="rv" style="margin:4px 0 8px;">$84,200</div>
+        <div id="ch" style="height:126px;"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Billable Utilization</span><b class="num" style="color:var(--ink)" id="uv">78.4%</b></div>
+        <div class="track"><div class="fill" id="uf" style="width:78.4%"></div></div>
+        <span class="pill g" id="up">+3.4% vs 75% target</span>
+      </div>
+      <div class="bgrid">
+        <div class="card"><div style="font-size:11px;color:var(--muted)">Avg Margin</div><div class="num" style="font-size:20px;font-weight:700;margin:4px 0;" id="mv">34.2%</div><span class="pill r" id="mp">-1.8%</span></div>
+        <div class="card"><div style="font-size:11px;color:var(--muted)">Outstanding</div><div class="num" style="font-size:20px;font-weight:700;margin:4px 0;" id="iv">$18.4k</div><span class="pill a" id="ip">3 overdue</span></div>
+      </div>
+      <div class="card">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:6px;">Client Margin Bars</div>
+        <div class="row"><div><b>Monday.com</b><div style="font-size:11px;color:var(--muted)">$32.4k rev</div></div><div style="text-align:right"><b class="num">43.8%</b><div class="track" style="width:64px;margin:3px 0 0"><div class="fill" style="width:80%;background:#16a34a"></div></div></div></div>
+        <div class="row"><div><b>Fiverr Brand Studio</b><div style="font-size:11px;color:var(--muted)">$24.8k rev</div></div><div style="text-align:right"><b class="num">35.9%</b><div class="track" style="width:64px;margin:3px 0 0"><div class="fill" style="width:66%;background:#16a34a"></div></div></div></div>
+        <div class="row"><div><b>Wix Design Systems</b><div style="font-size:11px;color:var(--muted)">$16.5k rev</div></div><div style="text-align:right"><b class="num">23.0%</b><div class="track" style="width:64px;margin:3px 0 0"><div class="fill" style="width:42%;background:#d97706"></div></div></div></div>
+        <div class="row"><div><b>Slack Workspace Ops</b><div style="font-size:11px;color:var(--muted)">$10.5k rev</div></div><div style="text-align:right"><b class="num">8.6%</b><div class="track" style="width:64px;margin:3px 0 0"><div class="fill" style="width:18%;background:#dc2626"></div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var D={'30D':{rv:'$79,400',dp:'+5.9%',u:81.2,up:'+6.2% vs 75%',m:'36.8%',mp:'+2.6%',iv:'$11.2k',ip:'2 overdue',b:[{m:'W1',a:68,t:75},{m:'W2',a:74,t:75},{m:'W3',a:82,t:75},{m:'W4',a:79,t:75}]},
+           '90D':{rv:'$84,200',dp:'+12.3%',u:78.4,up:'+3.4% vs 75%',m:'34.2%',mp:'-1.8%',iv:'$18.4k',ip:'3 overdue',b:[{m:'Jul',a:62,t:75},{m:'Aug',a:71,t:75},{m:'Sep',a:79,t:75},{m:'Oct',a:68,t:75},{m:'Nov',a:84,t:75},{m:'Dec',a:89,t:75}]},
+           'YTD':{rv:'$78,900',dp:'+5.2%',u:76.8,up:'+1.8% vs 75%',m:'35.6%',mp:'+1.4%',iv:'$24.9k',ip:'4 overdue',b:[{m:'Q1',a:66,t:75},{m:'Q2',a:75,t:75},{m:'Q3',a:81,t:75},{m:'Q4',a:86,t:75}]}};
+    var r='90D';
+    function draw(){
+      var d=D[r];
+      document.getElementById('rv').textContent=d.rv; document.getElementById('dp').textContent=d.dp;
+      document.getElementById('uv').textContent=d.u+'%'; document.getElementById('uf').style.width=d.u+'%'; document.getElementById('up').textContent=d.up;
+      document.getElementById('mv').textContent=d.m; document.getElementById('mp').textContent=d.mp;
+      document.getElementById('iv').textContent=d.iv; document.getElementById('ip').textContent=d.ip;
+      var W=330,slot=W/d.b.length,bw=Math.min(14,slot*.26);
+      document.getElementById('ch').innerHTML='<svg viewBox="0 0 '+W+' 125" style="width:100%;height:100%">'+
+        d.b.map(function(x,i){var cx=i*slot+slot/2,y1=105*(1-x.a/100)+4,y2=105*(1-x.t/100)+4;
+          return '<rect x="'+(cx-bw-1)+'" y="'+y1+'" width="'+bw+'" height="'+(109-y1)+'" rx="3" fill="var(--c1)"/>'+
+                 '<rect x="'+(cx+1)+'" y="'+y2+'" width="'+bw+'" height="'+(109-y2)+'" rx="3" fill="var(--c2)"/>'+
+                 '<text x="'+cx+'" y="122" text-anchor="middle" font-size="10" fill="var(--muted)">'+x.m+'</text>';
+        }).join('')+'</svg>';
+    }
+    document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){r=b.dataset.r;document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b);});draw();};});
+    draw();
+  </script>
+</body>
+</html>

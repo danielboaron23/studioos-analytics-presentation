@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · Three Gates Workflow — Studio OS /analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f6f7; --paper:#fff; --ink:#16161a; --body:#3f3f46; --muted:#71717a; --faint:#a1a1aa;
+      --line:#e6e6ea; --line2:#d4d4dc; --wash:#fafafa;
+      --coral:#e76e50; --teal:#2a9d8f; --blue:#2563eb; --purple:#7c3aed; --amber:#d97706; --green:#16a34a;
+      --sans:'Inter',-apple-system,sans-serif; --serif:'Instrument Serif',Georgia,serif; --mono:'Space Mono',monospace;
+      --e:cubic-bezier(.16,1,.3,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--body);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+
+    .deck{position:relative;width:100%;height:100%;}
+    .slide{position:absolute;inset:0;padding:clamp(28px,4vw,56px) clamp(28px,5vw,72px) 84px;
+      display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);
+      transition:opacity .45s var(--e),transform .45s var(--e);overflow-y:auto;}
+    .slide.on{opacity:1;pointer-events:auto;transform:none;}
+
+    .wrap{max-width:1180px;width:100%;margin:0 auto;}
+    .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+    .eyebrow .pill{background:var(--ink);color:#fff;padding:3px 9px;border-radius:999px;font-size:10.5px;letter-spacing:.1em;}
+    .eyebrow .pill.g0{background:#2563eb;} .eyebrow .pill.g1{background:#e76e50;} .eyebrow .pill.g2{background:#16a34a;}
+    h1{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(42px,6vw,78px);line-height:.98;letter-spacing:-.02em;}
+    h1 em{font-style:italic;color:var(--coral);}
+    h2{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.015em;}
+    h2 em{font-style:italic;color:var(--coral);}
+    .lead{font-size:clamp(15px,1.5vw,18px);line-height:1.6;color:var(--muted);max-width:64ch;margin-top:16px;}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;}
+    .stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+    .stat .v{font-size:30px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+    .stat .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:6px;}
+
+    .agents{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px;}
+    .agent{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;}
+    .agent .top{display:flex;align-items:center;justify-content:space-between;}
+    .agent .role{font-weight:700;font-size:14px;color:var(--ink);}
+    .agent .tag{font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:999px;background:var(--wash);border:1px solid var(--line);color:var(--muted);}
+    .agent p{font-size:12.5px;line-height:1.5;color:var(--muted);}
+
+    .gates-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;}
+    .gate-pill{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;}
+    .gate-pill .badge{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.16);}
+    .gate-pill strong{display:block;font-size:13.5px;font-weight:600;}
+    .gate-pill span{font-size:12px;color:rgba(255,255,255,.7);}
+
+    .cols2{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:24px;}
+    .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px;}
+    .card h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+    .card p,.card li{font-size:13.5px;line-height:1.58;color:var(--body);}
+    .card ul{padding-left:18px;display:flex;flex-direction:column;gap:7px;}
+    .card .mono-sm{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+
+    .kpi-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;}
+    .kchip{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+    .kchip b{display:block;font-size:13px;color:var(--ink);}
+    .kchip span{font-size:12px;color:var(--muted);}
+
+    .dir-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;position:relative;}
+    .dir-card.selected{border-color:var(--ink);box-shadow:0 12px 32px rgba(22,22,26,.08);}
+    .dir-card .sel{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:10px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:999px;}
+    .dir-card .dot{width:10px;height:10px;border-radius:50%;}
+    .dir-card h4{font-size:15px;color:var(--ink);font-weight:700;}
+    .dir-card p{font-size:12.5px;color:var(--muted);line-height:1.5;}
+    .dir-card a{font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:4px;}
+    .dir-card a:hover{text-decoration:underline;}
+
+    .check-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+    .check-row:last-child{border-bottom:0;}
+    .ok{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--green);background:#ecfdf5;border:1px solid #bbf7d0;padding:3px 9px;border-radius:999px;}
+
+    .links-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px;}
+    .link-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit;
+      display:flex;flex-direction:column;gap:6px;transition:transform .2s var(--e),border-color .2s;}
+    .link-card:hover{transform:translateY(-2px);border-color:var(--ink);}
+    .link-card .k{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);}
+    .link-card strong{font-size:15.5px;color:var(--ink);}
+    .link-card span{font-size:13px;color:var(--muted);}
+
+    .jump-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+    .jbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;
+      padding:11px 18px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s;}
+    .jbtn:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+    .jbtn.pri{background:var(--ink);color:#fff;border-color:var(--ink);}
+    .jbtn.pri:hover{background:#000;}
+
+    /* Bottom controls */
+    .ctrl{position:fixed;left:0;right:0;bottom:0;height:62px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+      border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:20;}
+    .prog{position:absolute;top:0;left:0;height:2.5px;background:var(--ink);transition:width .35s var(--e);}
+    .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.06em;}
+    .nav-btns{display:flex;align-items:center;gap:8px;}
+    .nbtn{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;
+      padding:7px 14px;border-radius:9px;cursor:pointer;transition:all .2s;}
+    .nbtn:hover:not(:disabled){background:var(--ink);color:#fff;border-color:var(--ink);}
+    .nbtn:disabled{opacity:.35;cursor:not-allowed;}
+    .cnt{font-family:var(--mono);font-size:12px;color:var(--ink);min-width:56px;text-align:center;}
+
+    @media(max-width:860px){
+      .stats,.agents,.cols2,.cols3,.gates-bar,.links-grid{grid-template-columns:1fr;}
+      .slide{justify-content:flex-start;padding-top:24px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide on">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill">01 · Workflow</span> Daniel Boaron × Design AI · Executive Case Study</div>
+        <h1>Studio OS <em>/analytics</em>:<br>From Idea to Production PR<br>with an 8-Agent Room.</h1>
+        <p class="lead">How a coordinated product team of 8 specialized AI agents — governed by 3 human approval gates (G0, G1, G2) — took an empty placeholder route from Notion brief to Mobbin research, 3 Figma directions, UX copy, and an approved Next.js pull request.</p>
+        <div class="stats">
+          <div class="stat"><div class="v">8</div><div class="k">Specialist Agents</div></div>
+          <div class="stat"><div class="v">G0 · G1 · G2</div><div class="k">Human Sign-Off Gates</div></div>
+          <div class="stat"><div class="v">3 + 6</div><div class="k">Directions & Handoff Frames</div></div>
+          <div class="stat"><div class="v">64 / 64</div><div class="k">Vitest Pass · PR #28</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 8-AGENT ROOM -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill">Architecture</span> The Shared Product Room</div>
+        <h2>Eight specialists. <em>Three human gates.</em></h2>
+        <p class="lead">Agents never ship autonomously. Each phase ends at a hard gate where Daniel Boaron reviews the artifact, selects direction, or requests revisions before the next handoff fires.</p>
+        <div class="agents">
+          <div class="agent"><div class="top"><span class="role">Chief of Staff</span><span class="tag">Orchestrator</span></div><p>Runs room cadence, enforces gate pauses, and swaps QA & PR Review into the 6-seat room after G1.</p></div>
+          <div class="agent"><div class="top"><span class="role">Product Manager</span><span class="tag">Gate 0</span></div><p>Reads the Notion board, defines problem, persona, 4 MVP KPIs, and strict non-goals.</p></div>
+          <div class="agent"><div class="top"><span class="role">Competitor Research</span><span class="tag">Gate 1</span></div><p>Benchmarks Productive, Harvest, Scoro & Mobbin SaaS leaders into actionable UX decisions.</p></div>
+          <div class="agent"><div class="top"><span class="role">Product Designer</span><span class="tag">Gate 1</span></div><p>Explores 3 Figma directions (2 Design System + 1 Conceptual), then builds the 6-frame handoff kit.</p></div>
+          <div class="agent"><div class="top"><span class="role">UX Copy</span><span class="tag">Gate 2</span></div><p>Authors microcopy, chart labels, singular/plural rules, and empty-state guidance in repo markdown.</p></div>
+          <div class="agent"><div class="top"><span class="role">Prototype</span><span class="tag">Gate 2</span></div><p>Implements /analytics in Next.js 16 + shadcn/ui + Recharts with 0 new dependencies, opens PR #28.</p></div>
+          <div class="agent"><div class="top"><span class="role">QA Engineer</span><span class="tag">Gate 2</span></div><p>Verifies Light/Dark, Loading, Empty, 390px mobile, tsc, ESLint, build, and 64 Vitest specs.</p></div>
+          <div class="agent"><div class="top"><span class="role">PR Review</span><span class="tag">Gate 2</span></div><p>Audits diff against CLAUDE.md, token compliance, static-export safety, and issues formal APPROVE.</p></div>
+        </div>
+        <div class="gates-bar">
+          <div class="gate-pill"><span class="badge">G0</span><div><strong>Problem & MVP Scope</strong><span>Approve Notion brief before research</span></div></div>
+          <div class="gate-pill"><span class="badge">G1</span><div><strong>Direction & Figma Kit</strong><span>Pick 1 of 3 options, approve 6 frames</span></div></div>
+          <div class="gate-pill"><span class="badge">G2</span><div><strong>Code, QA & Handoff</strong><span>Approve PR #28 for production merge</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: GATE 0 -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill g0">Gate 0 · Problem</span> PM Brief from Notion</div>
+        <h2>One question every studio owner asks: <em>who makes money, and who is overloaded?</em></h2>
+        <div class="cols2">
+          <div class="card">
+            <h3>Problem & Persona <span class="mono-sm">Notion Ticket</span></h3>
+            <p style="margin-bottom:12px;"><strong>Build /analytics — Studio Profitability &amp; Team Utilization.</strong> Studio owners track projects and tasks in Studio OS, yet <code>/analytics</code> was an empty placeholder with zero visibility into margin, target attainment, or utilization.</p>
+            <div class="kpi-chips">
+              <div class="kchip"><b>Monthly Revenue vs. Target</b><span>$84,200 · +12.3% vs $75k target</span></div>
+              <div class="kchip"><b>Billable Utilization</b><span>78.4% · +3.4% vs 75% target</span></div>
+              <div class="kchip"><b>Average Project Margin</b><span>34.2% · -1.8% vs prior period</span></div>
+              <div class="kchip"><b>Outstanding Invoices</b><span>$18,450 · 3 invoices overdue</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Approved MVP Boundaries <span class="mono-sm">CLAUDE.md Rules</span></h3>
+            <ul>
+              <li><strong>Global range toggle:</strong> Single <code>30D | 90D | YTD</code> segmented control governs all KPIs, chart, and table.</li>
+              <li><strong>Dual-series chart:</strong> Recharts + <code>components/ui/chart.tsx</code> using existing <code>--chart-1..5</code> OKLCH tokens.</li>
+              <li><strong>Client Profitability table:</strong> Existing <code>HealthBadge</code> (<code>Healthy</code> / <code>At Risk</code> / <code>Critical</code>) + search &amp; filter.</li>
+              <li><strong>Full state matrix:</strong> Light, Dark, Loading skeleton, Empty state, and 390px mobile.</li>
+              <li><strong>Strict non-goals:</strong> 0 new npm packages, 0 new CSS tokens, no per-member utilization table in MVP.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: GATE 1 -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill g1">Gate 1 · Design</span> Research &rarr; 3 Explorations &rarr; 6-Frame Kit</div>
+        <h2>Three distinct directions, <em>one live selection.</em></h2>
+        <p class="lead">Grounded in Productive, Harvest, Scoro, and Mobbin benchmarks (Mixpanel, Retool, Stripe), Product Designer presented 3 options in Figma before producing the full 6-frame engineering handoff.</p>
+        <div class="cols3">
+          <div class="dir-card selected">
+            <span class="sel">SELECTED · PR #28</span>
+            <span class="dot" style="background:#e76e50"></span>
+            <h4>Option A · Executive Classic</h4>
+            <p>100% Studio OS Design System. 4-up KPI strip, full-width Revenue vs. Target bar + dashed target line, and Client Profitability table below.</p>
+            <a href="https://www.figma.com/design/xayLCqxUDw9WiffA2LpSn2?node-id=3-81" target="_blank" rel="noopener">Open Key Frame in Figma &#8599;</a>
+          </div>
+          <div class="dir-card">
+            <span class="dot" style="background:#2563eb"></span>
+            <h4>Option B · Bento Ops</h4>
+            <p>Design System #2. Asymmetric 2-column Bento layout: paired Revenue/Target bars on the left, 3 stacked KPI tiles with progress bar on the right.</p>
+            <a href="https://www.figma.com/design/xayLCqxUDw9WiffA2LpSn2?node-id=11-35" target="_blank" rel="noopener">Open Bento Frame in Figma &#8599;</a>
+          </div>
+          <div class="dir-card">
+            <span class="dot" style="background:#a3e635"></span>
+            <h4>Option C · Studio Command</h4>
+            <p>Conceptual dark command center outside the design system. Hero $84,200 headline, lime momentum curve, and 4-card Client Margin Matrix.</p>
+            <a href="https://www.figma.com/design/xayLCqxUDw9WiffA2LpSn2?node-id=12-35" target="_blank" rel="noopener">Open Conceptual Frame in Figma &#8599;</a>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <span style="font-size:13px;"><strong style="color:var(--ink);">6-Frame Handoff Kit (Option A):</strong> 01 Light · 02 Dark Mode · 03 Loading Skeleton · 04 Empty State · 05 Mobile 390px · 06 Token Map</span>
+          <a href="https://www.figma.com/design/xayLCqxUDw9WiffA2LpSn2" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;">View Full Figma File &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: GATE 2 -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill g2">Gate 2 · Ship</span> Copy, Live Engineering &amp; Verification</div>
+        <h2>From Figma tokens to <em>green CI in PR #28.</em></h2>
+        <div class="cols2">
+          <div class="card">
+            <h3>UX Copy &amp; Prototype Delivery <span class="mono-sm">hanigirl/studioOS</span></h3>
+            <ul>
+              <li><strong>Microcopy spec:</strong> Committed in <code>content/analytics-copy.md</code> — clean legend labels (<code>Revenue</code> / <code>Target ($75k)</code>), <code>Health: All</code> filter, singular/plural overdue rules, and compact mobile deltas.</li>
+              <li><strong>Production PR #28:</strong> Branch <code>feature/analytics &rarr; main</code> (HEAD <code>3309314</code>), <strong>+1,336 / -44 lines</strong> across 15 files.</li>
+              <li><strong>Stack fidelity:</strong> Next.js 16 App Router, React 19, Tailwind v4, shadcn/ui, Recharts, static-export safe, 0 added packages.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>QA &amp; PR Review Sign-Off <span class="mono-sm">Gate 2 Audit</span></h3>
+            <div class="check-row"><span>TypeScript (<code>tsc --noEmit</code>)</span><span class="ok">PASS</span></div>
+            <div class="check-row"><span>ESLint &amp; Next.js Production Build</span><span class="ok">0 ERRORS</span></div>
+            <div class="check-row"><span>Unit &amp; Component Suite (Vitest)</span><span class="ok">64 / 64 PASS</span></div>
+            <div class="check-row"><span>QA Defects (Light/Dark/Empty/390px)</span><span class="ok">0 P0 · 0 P1</span></div>
+            <div class="check-row"><span>PR Review Verdict</span><span class="ok">APPROVED</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: DELIVERABLES & JUMP -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill">Artifacts</span> Verified Links &amp; Interactive Prototypes</div>
+        <h2>Every artifact is real, <em>linked, and testable.</em></h2>
+        <div class="links-grid">
+          <a class="link-card" href="https://app.notion.com/p/442f0d817dc481f9a4cdd0b0138d185d" target="_blank" rel="noopener">
+            <span class="k">Notion · Product Board</span>
+            <strong>Studio OS — Product Board &#8599;</strong>
+            <span>Kanban board with the live /analytics ticket &amp; G0/G1/G2 checklist.</span>
+          </a>
+          <a class="link-card" href="https://www.figma.com/design/xayLCqxUDw9WiffA2LpSn2" target="_blank" rel="noopener">
+            <span class="k">Figma · Design Exploration &amp; Kit</span>
+            <strong>Studio OS /analytics — 8 Frames &#8599;</strong>
+            <span>Options A, B, C + Dark, Loading, Empty, Mobile 390px &amp; Token Map.</span>
+          </a>
+          <a class="link-card" href="https://github.com/hanigirl/studioOS/pull/28" target="_blank" rel="noopener">
+            <span class="k">GitHub · Engineering Delivery</span>
+            <strong>Pull Request #28 (Approved) &#8599;</strong>
+            <span>hanigirl/studioOS · +1,336/-44 lines · 15 files · 64/64 tests green.</span>
+          </a>
+          <a class="link-card" href="https://app.notion.com/p/442f0d817dc481b2a592ca0af16d27a1" target="_blank" rel="noopener">
+            <span class="k">Notion · Specification Ticket</span>
+            <strong>Build /analytics — Profitability &amp; Utilization &#8599;</strong>
+            <span>Full G0 brief, Competitor Research report, and gate sign-offs.</span>
+          </a>
+        </div>
+        <div class="jump-bar">
+          <button class="jbtn pri" onclick="nav('research')">02 · View Mobbin &amp; Competitor Research &rarr;</button>
+          <button class="jbtn" onclick="nav('desktop')">03 · Compare 3 Desktop Prototypes &rarr;</button>
+          <button class="jbtn" onclick="nav('mobile')">04 · Mobile 390px + Scan QR &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="ctrl">
+    <div class="prog" id="prog"></div>
+    <span class="meta">STUDIO OS /ANALYTICS · THREE GATES WORKFLOW</span>
+    <div class="nav-btns">
+      <button class="nbtn" id="prev">&larr; Prev</button>
+      <span class="cnt" id="cnt">01 / 06</span>
+      <button class="nbtn" id="next">Next &rarr;</button>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var slides=[].slice.call(document.querySelectorAll('.slide'));
+      var idx=0, prev=document.getElementById('prev'), next=document.getElementById('next'), cnt=document.getElementById('cnt'), prog=document.getElementById('prog');
+      function show(n){
+        idx=Math.max(0,Math.min(slides.length-1,n));
+        slides.forEach(function(s,i){s.classList.toggle('on',i===idx);});
+        prev.disabled=idx===0; next.disabled=idx===slides.length-1;
+        cnt.textContent=String(idx+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        prog.style.width=((idx+1)/slides.length*100)+'%';
+      }
+      prev.onclick=function(){show(idx-1);};
+      next.onclick=function(){show(idx+1);};
+      document.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(idx+1);}
+        if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(idx-1);}
+      });
+      window.nav=function(key,sub){
+        if(window.parent!==window){window.parent.postMessage({type:'studioos-nav',key:key,sub:sub||'all'},'*');}
+        else{location.href='index.html#'+key+(sub?'-'+sub:'');}
+      };
+      show(0);
+    })();
+  </script>
+</body>
+</html>

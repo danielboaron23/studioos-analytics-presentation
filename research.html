@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 · Competitor Research — Studio OS /analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f6f7; --paper:#fff; --ink:#16161a; --body:#3f3f46; --muted:#71717a; --faint:#a1a1aa;
+      --line:#e6e6ea; --wash:#fafafa; --coral:#e76e50; --teal:#2a9d8f; --blue:#2563eb; --green:#16a34a;
+      --sans:'Inter',-apple-system,sans-serif; --serif:'Instrument Serif',Georgia,serif; --mono:'Space Mono',monospace;
+      --e:cubic-bezier(.16,1,.3,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--body);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+
+    .deck{position:relative;width:100%;height:100%;}
+    .slide{position:absolute;inset:0;padding:clamp(22px,3.2vw,44px) clamp(24px,4.5vw,64px) 78px;
+      display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);
+      transition:opacity .45s var(--e),transform .45s var(--e);overflow-y:auto;}
+    .slide.on{opacity:1;pointer-events:auto;transform:none;}
+    .wrap{max-width:1200px;width:100%;margin:0 auto;}
+
+    .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+    .eyebrow .pill{background:var(--ink);color:#fff;padding:3px 9px;border-radius:999px;font-size:10px;}
+    .eyebrow .pill.mob{background:#2563eb;}
+    h1{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(40px,5.6vw,74px);line-height:.98;letter-spacing:-.02em;}
+    h1 em,h2 em{font-style:italic;color:var(--coral);}
+    h2{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(28px,3.8vw,46px);line-height:1.06;letter-spacing:-.015em;}
+    .lead{font-size:clamp(14.5px,1.4vw,17px);line-height:1.6;color:var(--muted);max-width:66ch;margin-top:14px;}
+
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;}
+    .card h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;}
+    .card p{font-size:13px;line-height:1.55;color:var(--muted);}
+    .card .badge{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:999px;background:var(--wash);border:1px solid var(--line);color:var(--muted);}
+    .card a{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;}
+    .card a:hover{text-decoration:underline;}
+
+    /* Mobbin teardown layout */
+    .teardown{display:grid;grid-template-columns:1.38fr .62fr;gap:22px;margin-top:18px;align-items:center;}
+    .browser{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 48px rgba(22,22,26,.09);}
+    .b-top{height:32px;background:#f4f4f6;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 12px;}
+    .b-dot{width:9px;height:9px;border-radius:50%;background:#d4d4dc;}
+    .b-url{margin-left:8px;font-family:var(--mono);font-size:10.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .browser img{width:100%;height:auto;display:block;max-height:56vh;object-fit:contain;background:#fff;}
+
+    .notes{display:flex;flex-direction:column;gap:11px;}
+    .note{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;}
+    .note .num{font-family:var(--mono);font-size:10.5px;color:var(--coral);font-weight:700;margin-bottom:4px;}
+    .note b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px;}
+    .note p{font-size:12.5px;line-height:1.5;color:var(--muted);}
+    .mob-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:#fff;text-decoration:none;
+      font-size:12.5px;font-weight:600;padding:10px 14px;border-radius:11px;margin-top:4px;transition:background .2s;}
+    .mob-link:hover{background:#000;}
+
+    /* Feature matrix */
+    table.mx{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:20px;font-size:13px;}
+    table.mx th,table.mx td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;}
+    table.mx th{background:var(--wash);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+    table.mx tr:last-child td{border-bottom:0;}
+    table.mx td.hi{background:#fff7f5;font-weight:600;color:var(--ink);}
+    .yes{color:var(--green);font-weight:700;} .part{color:#d97706;font-weight:600;}
+
+    .dec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;}
+    .dec{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 16px;}
+    .dec .n{font-family:var(--mono);font-size:11px;color:var(--coral);font-weight:700;}
+    .dec b{display:block;font-size:13.5px;color:var(--ink);margin:4px 0;}
+    .dec p{font-size:12px;color:var(--muted);line-height:1.5;}
+
+    .src-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+    .src-pills a{font-family:var(--mono);font-size:11px;color:var(--ink);background:var(--paper);border:1px solid var(--line);
+      padding:7px 12px;border-radius:999px;text-decoration:none;transition:all .2s;}
+    .src-pills a:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+    .ctrl{position:fixed;left:0;right:0;bottom:0;height:62px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+      border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:20;}
+    .prog{position:absolute;top:0;left:0;height:2.5px;background:var(--ink);transition:width .35s var(--e);}
+    .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.06em;}
+    .nav-btns{display:flex;align-items:center;gap:8px;}
+    .nbtn{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer;}
+    .nbtn:hover:not(:disabled){background:var(--ink);color:#fff;border-color:var(--ink);}
+    .nbtn:disabled{opacity:.35;cursor:not-allowed;}
+    .cnt{font-family:var(--mono);font-size:12px;color:var(--ink);min-width:56px;text-align:center;}
+
+    @media(max-width:900px){
+      .grid3,.grid2,.teardown,.dec-grid{grid-template-columns:1fr;}
+      .slide{justify-content:flex-start;padding-top:20px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide on">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill">02 · Research</span> Competitor &amp; Mobbin Benchmark</div>
+        <h1>How the best studios &amp; SaaS<br>leaders visualize <em>profitability.</em></h1>
+        <p class="lead">Before opening Figma, Competitor Research audited 3 direct agency/studio platforms (Productive, Harvest, Scoro) alongside 3 verified Mobbin SaaS dashboards (Mixpanel, Retool, Stripe) to lock down KPI hierarchy, chart clarity, and margin scanning.</p>
+        <div class="grid3" style="margin-top:30px;">
+          <div class="card"><h3>Direct Studio Tools <span class="badge">3 Platforms</span></h3><p>Productive, Harvest, and Scoro — domain standards for agency utilization, target attainment, and client margin tables.</p></div>
+          <div class="card"><h3>Mobbin Benchmarks <span class="badge">3 Screens</span></h3><p>Real production screenshots from Mixpanel, Retool, and Stripe audited for header toggles, delta badges, and hover tooltips.</p></div>
+          <div class="card"><h3>Design Output <span class="badge">6 Decisions</span></h3><p>Synthesized into one crisp G1 recommendation that shaped Option A, Option B, and Option C in Figma.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: LANDSCAPE -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill">Landscape</span> Direct Competitors vs. SaaS Craft</div>
+        <h2>Domain structure from agencies. <em>Visual calm from SaaS.</em></h2>
+        <div class="grid2">
+          <div class="card">
+            <h3>Direct Studio &amp; Agency Platforms <span class="badge">Domain</span></h3>
+            <p style="margin-bottom:10px;"><strong>Productive:</strong> Pairs global dashboard date ranges with client profitability breakdowns and target-based margin health.</p>
+            <p style="margin-bottom:10px;"><strong>Harvest:</strong> Benchmarks billable utilization against a clear 75–80% target and isolates unbilled/overdue exposure.</p>
+            <p><strong>Scoro:</strong> Combines actual revenue bars against a target horizon line so variance reads in under one second.</p>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <a href="https://help.productive.io/en/articles/6423123-working-with-dashboards" target="_blank" rel="noopener">Productive &#8599;</a>
+              <a href="https://www.getharvest.com/features/utilization-rate" target="_blank" rel="noopener">Harvest &#8599;</a>
+              <a href="https://support.scoro.com/hc/en-us/articles/22560071264397-Revenue-report" target="_blank" rel="noopener">Scoro &#8599;</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Mobbin SaaS Dashboard Benchmarks <span class="badge">UI Craft</span></h3>
+            <p style="margin-bottom:10px;"><strong>Mixpanel (SaaS Business KPIs):</strong> Global time-range segmented bar pinned directly in the top header above all cards.</p>
+            <p style="margin-bottom:10px;"><strong>Retool (Sales KPI Dashboard):</strong> High-contrast tabular KPI cards pairing big primary figures with green/red period deltas.</p>
+            <p><strong>Stripe (Revenue Overview):</strong> Calm gridlines and crisp floating white tooltip popover breaking down period variance.</p>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <a href="https://mobbin.com/screens/3f2332fc-27be-4825-af3d-b935e977a638" target="_blank" rel="noopener">Mixpanel on Mobbin &#8599;</a>
+              <a href="https://mobbin.com/screens/650b1315-7aff-42a8-a44c-2ac567049393" target="_blank" rel="noopener">Retool on Mobbin &#8599;</a>
+              <a href="https://mobbin.com/screens/41a5a0c3-ca22-44a7-b227-b2ca92ec07da" target="_blank" rel="noopener">Stripe on Mobbin &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: MOBBIN MIXPANEL -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill mob">Mobbin Teardown 01</span> Mixpanel · SaaS Business KPIs</div>
+        <h2>Global time-range toggle pinned <em>at the top of the page.</em></h2>
+        <div class="teardown">
+          <div class="browser">
+            <div class="b-top"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">mobbin.com/screens/3f2332fc-27be-4825-af3d-b935e977a638</span></div>
+            <img src="assets/mobbin-mixpanel.png" alt="Mixpanel SaaS Business KPIs dashboard screenshot from Mobbin" />
+          </div>
+          <div class="notes">
+            <div class="note"><div class="num">TAKEAWAY 01</div><b>Single Source of Time Truth</b><p>Pinning the segmented range selector (<code>30D | 90D | YTD</code>) in the header avoids conflicting per-card date pickers.</p></div>
+            <div class="note"><div class="num">TAKEAWAY 02</div><b>Hero Number Weight</b><p>Primary revenue figure commands immediate visual attention using bold tabular numerals and generous whitespace.</p></div>
+            <div class="note"><div class="num">APPLIED TO STUDIO OS</div><b>Header Segmented Control</b><p>All 3 Figma options place <code>30D / 90D / YTD</code> in the top bar controlling every KPI, chart, and table row simultaneously.</p></div>
+            <a class="mob-link" href="https://mobbin.com/screens/3f2332fc-27be-4825-af3d-b935e977a638" target="_blank" rel="noopener">Inspect Original on Mobbin &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: MOBBIN RETOOL -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill mob">Mobbin Teardown 02</span> Retool · Sales KPI Dashboard</div>
+        <h2>Compact KPI tiles with <em>instant period deltas.</em></h2>
+        <div class="teardown">
+          <div class="browser">
+            <div class="b-top"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">mobbin.com/screens/650b1315-7aff-42a8-a44c-2ac567049393</span></div>
+            <img src="assets/mobbin-retool.png" alt="Retool Sales KPI Dashboard screenshot from Mobbin" />
+          </div>
+          <div class="notes">
+            <div class="note"><div class="num">TAKEAWAY 01</div><b>Number + Delta Pairing</b><p>Raw figures alone lack context. Pairing <code>$84,200</code> with <code>+12.3% vs $75k target</code> turns reporting into decision-making.</p></div>
+            <div class="note"><div class="num">TAKEAWAY 02</div><b>Clean Card Framing</b><p>Subtle 1px borders, quiet muted labels, and semantic green/red accents keep 4 simultaneous KPIs effortless to scan.</p></div>
+            <div class="note"><div class="num">APPLIED TO STUDIO OS</div><b>4-Up StatCard Strip (2x2 Mobile)</b><p>Used directly in Option A and adapted into the right-hand Bento stack in Option B.</p></div>
+            <a class="mob-link" href="https://mobbin.com/screens/650b1315-7aff-42a8-a44c-2ac567049393" target="_blank" rel="noopener">Inspect Original on Mobbin &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: MOBBIN STRIPE -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill mob">Mobbin Teardown 03</span> Stripe · Revenue Overview</div>
+        <h2>Calm chart geometry with a <em>high-clarity floating tooltip.</em></h2>
+        <div class="teardown">
+          <div class="browser">
+            <div class="b-top"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">mobbin.com/screens/41a5a0c3-ca22-44a7-b227-b2ca92ec07da</span></div>
+            <img src="assets/mobbin-stripe.png" alt="Stripe Revenue Overview screenshot from Mobbin" />
+          </div>
+          <div class="notes">
+            <div class="note"><div class="num">TAKEAWAY 01</div><b>Zero Chart Clutter</b><p>Minimal horizontal gridlines, restrained bar radii, and generous breathing room let the trend speak without visual noise.</p></div>
+            <div class="note"><div class="num">TAKEAWAY 02</div><b>Precision Hover Popover</b><p>A crisp elevated white card displays exact period, billed revenue, target, and dollar/percent variance on hover.</p></div>
+            <div class="note"><div class="num">APPLIED TO STUDIO OS</div><b>Revenue vs. Target Chart</b><p>Coral <code>--chart-1</code> bars + dashed teal <code>--chart-2</code> $75k target line + Stripe-style variance tooltip.</p></div>
+            <a class="mob-link" href="https://mobbin.com/screens/41a5a0c3-ca22-44a7-b227-b2ca92ec07da" target="_blank" rel="noopener">Inspect Original on Mobbin &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: FEATURE MATRIX -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill">Synthesis</span> Pattern Comparison Matrix</div>
+        <h2>Cherry-picking the strongest pattern <em>from each leader.</em></h2>
+        <table class="mx">
+          <thead>
+            <tr>
+              <th>UX Pattern</th>
+              <th>Productive / Harvest</th>
+              <th>Scoro</th>
+              <th>Mobbin (Mixpanel / Retool / Stripe)</th>
+              <th>Studio OS /analytics MVP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Global Range Toggle</td><td class="part">Per-widget filters</td><td class="yes">Dashboard level</td><td class="yes">Pinned top header (Mixpanel)</td><td class="hi">Single 30D / 90D / YTD header toggle</td></tr>
+            <tr><td>KPI Target Deltas</td><td class="yes">Utilization target</td><td class="part">Summary total</td><td class="yes">Tabular value + delta (Retool)</td><td class="hi">4 StatCards with target &amp; period pills</td></tr>
+            <tr><td>Revenue vs. Target</td><td class="part">Separate reports</td><td class="yes">Combo bar + target</td><td class="yes">Clean bars + tooltip (Stripe)</td><td class="hi">Coral bars + dashed $75k line + tooltip</td></tr>
+            <tr><td>Client Profitability</td><td class="yes">Margin % table</td><td class="yes">Project breakdown</td><td class="part">Generic tables</td><td class="hi">Client table + HealthBadge + search/filter</td></tr>
+            <tr><td>Empty &amp; Mobile 390px</td><td class="part">Desktop-heavy</td><td class="part">Dense tables</td><td class="yes">Clean responsive cards</td><td class="hi">2x2 KPIs + card rows + reachable Empty</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 6 DECISIONS & SOURCES -->
+    <section class="slide">
+      <div class="wrap">
+        <div class="eyebrow"><span class="pill">Handoff to G1</span> 6 Actionable Design Decisions</div>
+        <h2>One sharp recommendation for <em>@Product Designer.</em></h2>
+        <div class="dec-grid">
+          <div class="dec"><div class="n">01</div><b>Global Range in Header</b><p>Pin <code>30D | 90D | YTD</code> beside the page title so every metric stays synchronized.</p></div>
+          <div class="dec"><div class="n">02</div><b>Tabular KPI + Delta Pills</b><p>Use <code>tabular-nums</code> and green/red/amber semantic pills against clear targets ($75k, 75%).</p></div>
+          <div class="dec"><div class="n">03</div><b>1-Second Target Attainment</b><p>Pair solid revenue bars (<code>--chart-1</code>) with a dashed target line (<code>--chart-2</code>).</p></div>
+          <div class="dec"><div class="n">04</div><b>Variance Hover Tooltip</b><p>Surface Period, Revenue, Target, and <code>+$9,200 · +12.3%</code> delta on hover/tap.</p></div>
+          <div class="dec"><div class="n">05</div><b>HealthBadge Thresholds</b><p><code>Healthy</code> &ge; 35%, <code>At Risk</code> 20–34%, <code>Critical</code> &lt; 20% with hover tooltips.</p></div>
+          <div class="dec"><div class="n">06</div><b>Search &amp; Filter Empty State</b><p>Lightweight search + health filter above the table makes Empty state naturally testable.</p></div>
+        </div>
+        <div class="src-pills">
+          <a href="https://mobbin.com/screens/3f2332fc-27be-4825-af3d-b935e977a638" target="_blank" rel="noopener">Mobbin · Mixpanel &#8599;</a>
+          <a href="https://mobbin.com/screens/650b1315-7aff-42a8-a44c-2ac567049393" target="_blank" rel="noopener">Mobbin · Retool &#8599;</a>
+          <a href="https://mobbin.com/screens/41a5a0c3-ca22-44a7-b227-b2ca92ec07da" target="_blank" rel="noopener">Mobbin · Stripe &#8599;</a>
+          <a href="https://help.productive.io/en/articles/6423123-working-with-dashboards" target="_blank" rel="noopener">Productive Dashboards &#8599;</a>
+          <a href="https://productive.io/profitability/" target="_blank" rel="noopener">Productive Profitability &#8599;</a>
+          <a href="https://www.getharvest.com/features/utilization-rate" target="_blank" rel="noopener">Harvest Utilization &#8599;</a>
+          <a href="https://www.getharvest.com/features/project-profitability-reporting" target="_blank" rel="noopener">Harvest Profitability &#8599;</a>
+          <a href="https://support.scoro.com/hc/en-us/articles/22560071264397-Revenue-report" target="_blank" rel="noopener">Scoro Revenue &#8599;</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="ctrl">
+    <div class="prog" id="prog"></div>
+    <span class="meta">STUDIO OS /ANALYTICS · COMPETITOR &amp; MOBBIN RESEARCH</span>
+    <div class="nav-btns">
+      <button class="nbtn" id="prev">&larr; Prev</button>
+      <span class="cnt" id="cnt">01 / 07</span>
+      <button class="nbtn" id="next">Next &rarr;</button>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var slides=[].slice.call(document.querySelectorAll('.slide'));
+      var idx=0, prev=document.getElementById('prev'), next=document.getElementById('next'), cnt=document.getElementById('cnt'), prog=document.getElementById('prog');
+      function show(n){
+        idx=Math.max(0,Math.min(slides.length-1,n));
+        slides.forEach(function(s,i){s.classList.toggle('on',i===idx);});
+        prev.disabled=idx===0; next.disabled=idx===slides.length-1;
+        cnt.textContent=String(idx+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        prog.style.width=((idx+1)/slides.length*100)+'%';
+      }
+      prev.onclick=function(){show(idx-1);};
+      next.onclick=function(){show(idx+1);};
+      document.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(idx+1);}
+        if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(idx-1);}
+      });
+      // Support ?slide=3 for deep-linking
+      var m=location.search.match(/slide=(\d+)/);
+      show(m ? parseInt(m[1],10)-1 : 0);
+    })();
+  </script>
+</body>
+</html>
